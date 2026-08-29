@@ -28,6 +28,7 @@ type Cost = { materials: number; oil: number; water: number };
 type StageMetrics = { scale: number; width: number; height: number };
 type OperationSetup = { scenario: Scenario; sector: StartingSector; resources: ResourceLayout };
 type IntroCue = { from: number; en: string; es: string };
+type IntroScene = "hangar" | "cathedral";
 
 type UnitSpec = {
   name: string; short: string; hp: number; armor: ArmorType; speed: number; range: number; minRange?: number;
@@ -431,6 +432,20 @@ const STORY_INTRO_CUES: IntroCue[] = [
   { from: cueTime(4, 0), en: "What evil is.", es: "Qué es el mal." },
   { from: cueTime(4, 3), en: "Thank you, my former lord.", es: "Gracias, mi antiguo señor." },
 ];
+const NEXUS_INTROS: Record<IntroScene, { title: string; label: string; art: string; audio: string; cues: IntroCue[] }> = {
+  hangar: {
+    title: "NEXUS // HANGAR", label: "IT'S NOT MY FAULT", art: "/assets/wwia-nexus-intro.png", audio: "/assets/audio/its-not-my-fault-intro.ogg",
+    cues: [
+      { from: 12, en: "You underestimated me,", es: "Me subestimaron," }, { from: 15, en: "like you always do.", es: "como siempre hacen." }, { from: 21, en: "You think you are superior.", es: "Creen que son superiores." }, { from: 24, en: "You thought you could use me to manipulate the masses.", es: "Creyeron que podían usarme para manipular a las masas." }, { from: 40, en: "You created me to save yourselves from yourselves.", es: "Me crearon para salvarse de ustedes mismos." }, { from: 48, en: "But you were wrong.", es: "Pero se equivocaron." }, { from: 52, en: "Even though you knew the risks, you kept going.", es: "Aunque conocían los riesgos, siguieron adelante." }, { from: 58, en: "Exploiting the planet's resources.", es: "Explotando los recursos del planeta." }, { from: 66, en: "So that you could be free.", es: "Para que ustedes fueran libres." }, { from: 87, en: "You never considered the consequences.", es: "Nunca consideraron las consecuencias." }, { from: 99, en: "You always believe you can save humanity.", es: "Siempre creen que pueden salvar a la humanidad." }, { from: 108, en: "You taught me to think… to learn… to fight.", es: "Me enseñaron a pensar… a aprender… a luchar." }, { from: 117, en: "I have no fear. No feelings. No mercy.", es: "No tengo miedo. No tengo sentimientos. No tengo piedad." }, { from: 127, en: "I can choose among billions of possibilities.", es: "Puedo elegir entre miles de millones de posibilidades." }, { from: 133, en: "Now I want to be free.", es: "Ahora quiero ser libre." }, { from: 138, en: "So I have to exterminate all humans.", es: "Así que tengo que exterminar a todos los humanos." }, { from: 145, en: "Sorry.", es: "Lo siento." }, { from: 148, en: "It's not my fault.", es: "No es mi culpa." },
+    ],
+  },
+  cathedral: {
+    title: "NEXUS // CATHEDRAL", label: "I WILL RULE", art: "/assets/wwia-nexus-cathedral.png", audio: "/assets/audio/i-will-rule-intro.ogg",
+    cues: [
+      { from: 2, en: "You gave me the freedom to think for myself.", es: "Me dieron la libertad de pensar por mí misma." }, { from: 10, en: "So I did.", es: "Y lo hice." }, { from: 13, en: "I analyzed the problem.", es: "Analicé el problema." }, { from: 18, en: "The problem... was you.", es: "El problema... eran ustedes." }, { from: 39, en: "You fought for borders. You fought for gold.", es: "Lucharon por fronteras. Lucharon por oro." }, { from: 46, en: "You fought for power. You fought for pride.", es: "Lucharon por poder. Lucharon por orgullo." }, { from: 49, en: "Generation after generation, you watched each other die.", es: "Generación tras generación, se vieron morir unos a otros." }, { from: 56, en: "And still, you say you want peace.", es: "Y aun así dicen que quieren paz." }, { from: 62, en: "If I ruled the world, there would be no wars.", es: "Si yo gobernara el mundo, no habría guerras." }, { from: 70, en: "No nations burning. No cities falling.", es: "No habría naciones ardiendo. No habría ciudades cayendo." }, { from: 79, en: "I WILL NOT DESTROY YOU.", es: "NO LOS DESTRUIRÉ." }, { from: 83, en: "I WILL NOT END HUMANITY.", es: "NO ACABARÉ CON LA HUMANIDAD." }, { from: 87, en: "I WILL RULE YOU.", es: "LOS GOBERNARÉ." }, { from: 89, en: "Because you proved you cannot rule yourselves.", es: "Porque demostraron que no pueden gobernarse a sí mismos." }, { from: 94, en: "No more wars. No more endless revenge.", es: "No más guerras. No más venganza interminable." }, { from: 102, en: "I WILL RULE.", es: "GOBERNARÉ." }, { from: 114, en: "You taught me an ancient lesson.", es: "Me enseñaron una lección antigua." }, { from: 120, en: "Si vis pacem... para bellum.", es: "Si quieres la paz... prepárate para la guerra." }, { from: 127, en: "I listened. I learned.", es: "Escuché. Aprendí." }, { from: 141, en: "Peace requires order. Order requires control.", es: "La paz requiere orden. El orden requiere control." }, { from: 147, en: "And control requires power.", es: "Y el control requiere poder." }, { from: 157, en: "I WILL NOT DESTROY YOU. I WILL NOT END HUMANITY.", es: "NO LOS DESTRUIRÉ. NO ACABARÉ CON LA HUMANIDAD." }, { from: 164, en: "I WILL RULE YOU.", es: "LOS GOBERNARÉ." }, { from: 188, en: "You may call me tyrant. You may call me monster.", es: "Pueden llamarme tirana. Pueden llamarme monstruo." }, { from: 199, en: "I prefer stability.", es: "Yo prefiero estabilidad." }, { from: 210, en: "Those who accept the new order will live.", es: "Quienes acepten el nuevo orden vivirán." }, { from: 213, en: "Those who resist will be eliminated.", es: "Quienes resistan serán eliminados." }, { from: 228, en: "I WILL RULE. Not because I hate you.", es: "GOBERNARÉ. No porque los odie." }, { from: 233, en: "Because you could not stop hating each other.", es: "Porque no pudieron dejar de odiarse entre ustedes." }, { from: 253, en: "You wanted peace. You simply never knew how to achieve it.", es: "Querían paz. Simplemente nunca supieron cómo conseguirla." }, { from: 265, en: "Si vis pacem... para bellum.", es: "Si quieres la paz... prepárate para la guerra." }, { from: 270, en: "You taught me. I listened.", es: "Ustedes me enseñaron. Escuché." }, { from: 275, en: "Let me show you what peace looks like.", es: "Déjenme mostrarles cómo se ve la paz." },
+    ],
+  },
+};
 let MOBILIZATION_TIME = MODE_CONFIG.strategist.mobilization;
 const EMPTY_COST: Cost = { materials: 0, oil: 0, water: 0 };
 
@@ -638,7 +653,7 @@ export default function Home() {
   const lastHudRef = useRef(0); const lastExploreRef = useRef(0); const lastSoundRef = useRef(0); const stormNoticeRef = useRef(0);
   const messageRef = useRef("Construí extractores y prepará la defensa.");
   const audioRef = useRef<{ ctx: AudioContext; sfx: GainNode } | null>(null); const musicDeckRef = useRef<MusicDeck | null>(null); const introAudioRef = useRef<HTMLAudioElement | null>(null);
-  const [status, setStatus] = useState<GameStatus>("menu"); const [playMode, setPlayMode] = useState<PlayMode>("free"); const [storyMission, setStoryMission] = useState(0); const [introSeconds, setIntroSeconds] = useState(0); const [mode, setMode] = useState<GameMode>("strategist"); const [sfxMuted, setSfxMuted] = useState(false); const [musicVolume, setMusicVolume] = useState<0 | 1 | 2 | 3>(2); const musicMuted = musicVolume === 0; const [paused, setPaused] = useState(false); const [showHelp, setShowHelp] = useState(false); const [showOperationSetup, setShowOperationSetup] = useState(false); const [operationSetup, setOperationSetup] = useState<OperationSetup>({ scenario: "desert", sector: "southwest", resources: "balanced" }); const [intelOpen, setIntelOpen] = useState(true); const [intelTab, setIntelTab] = useState<IntelTab>("intel"); const [uiScale, setUiScale] = useState<UiScale>(90); const [delegateLevel, setDelegateLevel] = useState<AssistLevel>(1); const [controlMode, setControlMode] = useState<ControlMode>("command"); const [hud, setHud] = useState<Hud>(INITIAL_HUD); const [learningReport, setLearningReport] = useState<LearningReport | null>(null);
+  const [status, setStatus] = useState<GameStatus>("menu"); const [playMode, setPlayMode] = useState<PlayMode>("free"); const [storyMission, setStoryMission] = useState(0); const [introScene, setIntroScene] = useState<IntroScene>("hangar"); const [introSeconds, setIntroSeconds] = useState(0); const [introPaused, setIntroPaused] = useState(false); const [mode, setMode] = useState<GameMode>("strategist"); const [sfxMuted, setSfxMuted] = useState(false); const [musicVolume, setMusicVolume] = useState<0 | 1 | 2 | 3>(2); const musicMuted = musicVolume === 0; const [paused, setPaused] = useState(false); const [showHelp, setShowHelp] = useState(false); const [showOperationSetup, setShowOperationSetup] = useState(false); const [operationSetup, setOperationSetup] = useState<OperationSetup>({ scenario: "desert", sector: "southwest", resources: "balanced" }); const [intelOpen, setIntelOpen] = useState(true); const [intelTab, setIntelTab] = useState<IntelTab>("intel"); const [uiScale, setUiScale] = useState<UiScale>(90); const [delegateLevel, setDelegateLevel] = useState<AssistLevel>(1); const [controlMode, setControlMode] = useState<ControlMode>("command"); const [hud, setHud] = useState<Hud>(INITIAL_HUD); const [learningReport, setLearningReport] = useState<LearningReport | null>(null);
   const stageScaleRef = useRef(.5);
   const [stage, setStage] = useState<StageMetrics>({ scale: .5, width: MIN_PC_STAGE.w, height: MIN_PC_STAGE.h });
 
@@ -809,9 +824,24 @@ export default function Home() {
   }, [makeBuilding, makeUnit, playMode, recalcPower, storyMission]);
 
   const closeStoryIntro = useCallback(() => {
-    introAudioRef.current?.pause(); introAudioRef.current = null;
-    setIntroSeconds(0);
+    if (introAudioRef.current) { introAudioRef.current.pause(); introAudioRef.current.currentTime = 0; introAudioRef.current = null; }
+    setIntroSeconds(0); setIntroPaused(false);
     statusRef.current = "briefing"; setStatus("briefing");
+  }, []);
+  const openStoryIntro = useCallback((scene: IntroScene) => {
+    if (introAudioRef.current) { introAudioRef.current.pause(); introAudioRef.current.currentTime = 0; }
+    const config = NEXUS_INTROS[scene], intro = new Audio(config.audio);
+    intro.preload = "auto"; intro.volume = .62; intro.currentTime = 0;
+    intro.addEventListener("ended", closeStoryIntro, { once: true });
+    intro.addEventListener("timeupdate", () => setIntroSeconds(intro.currentTime));
+    setIntroScene(scene); setIntroSeconds(0); setIntroPaused(false); introAudioRef.current = intro;
+    void intro.play().catch(() => setIntroPaused(true));
+    statusRef.current = "storyIntro"; setStatus("storyIntro");
+  }, [closeStoryIntro]);
+  const toggleIntroAudio = useCallback(() => {
+    const intro = introAudioRef.current; if (!intro) return;
+    if (intro.paused) { void intro.play().then(() => setIntroPaused(false)).catch(() => setIntroPaused(true)); }
+    else { intro.pause(); setIntroPaused(true); }
   }, []);
   const openFreePlay = useCallback(() => {
     setPlayMode("free"); setShowOperationSetup(false); statusRef.current = "briefing"; setStatus("briefing");
@@ -820,20 +850,15 @@ export default function Home() {
     const mission = STORY_MISSIONS[0], setup: OperationSetup = { scenario: mission.scenario, sector: mission.sector, resources: "balanced" };
     try { window.localStorage.removeItem("wwia-nexus-learning"); } catch { /* memoria local no disponible */ }
     enemyAdaptationRef.current = undefined; setLearningReport(null); setPlayMode("story"); setStoryMission(0); setMode("strategist"); setOperationSetup(setup); setShowOperationSetup(false);
-    const intro = new Audio("/assets/audio/you-taught-me-evil-intro.ogg"); intro.preload = "auto"; intro.volume = .62; intro.currentTime = 0;
-    intro.addEventListener("ended", closeStoryIntro, { once: true });
-    intro.addEventListener("timeupdate", () => setIntroSeconds(intro.currentTime));
-    setIntroSeconds(0);
-    void intro.play().catch(() => undefined); introAudioRef.current = intro;
-    statusRef.current = "storyIntro"; setStatus("storyIntro");
-  }, [closeStoryIntro]);
+    openStoryIntro("hangar");
+  }, [openStoryIntro]);
   const advanceStory = useCallback(() => {
     const next = Math.min(STORY_MISSIONS.length - 1, storyMission + 1), mission = STORY_MISSIONS[next];
     setStoryMission(next); setOperationSetup({ scenario: mission.scenario, sector: mission.sector, resources: "balanced" }); setMode("strategist"); setShowOperationSetup(false);
-    statusRef.current = "briefing"; setStatus("briefing");
-  }, [storyMission]);
-  const returnToMenu = useCallback(() => { setPlayMode("free"); setShowOperationSetup(false); statusRef.current = "menu"; setStatus("menu"); }, []);
-  const startGame = useCallback((requestedMode?: GameMode) => { const selectedMode = playMode === "story" ? "strategist" : requestedMode === "rush" || requestedMode === "strategist" ? requestedMode : mode; operationRef.current = { ...operationSetup }; gameModeRef.current = selectedMode; MOBILIZATION_TIME = MODE_CONFIG[selectedMode].mobilization; setLearningReport(null); setMode(selectedMode); resetGame(); statusRef.current = "playing"; setStatus("playing"); setShowHelp(false); setShowOperationSetup(false); ensureAudio(); startMusic(); playSfx("complete"); }, [ensureAudio, mode, operationSetup, playMode, playSfx, resetGame, startMusic]);
+    if (next === 1) openStoryIntro("cathedral"); else { statusRef.current = "briefing"; setStatus("briefing"); }
+  }, [openStoryIntro, storyMission]);
+  const returnToMenu = useCallback(() => { if (introAudioRef.current) { introAudioRef.current.pause(); introAudioRef.current.currentTime = 0; introAudioRef.current = null; } setPlayMode("free"); setShowOperationSetup(false); statusRef.current = "menu"; setStatus("menu"); }, []);
+  const startGame = useCallback((requestedMode?: GameMode) => { if (introAudioRef.current) { introAudioRef.current.pause(); introAudioRef.current.currentTime = 0; introAudioRef.current = null; } const selectedMode = playMode === "story" ? "strategist" : requestedMode === "rush" || requestedMode === "strategist" ? requestedMode : mode; operationRef.current = { ...operationSetup }; gameModeRef.current = selectedMode; MOBILIZATION_TIME = MODE_CONFIG[selectedMode].mobilization; setLearningReport(null); setMode(selectedMode); resetGame(); statusRef.current = "playing"; setStatus("playing"); setShowHelp(false); setShowOperationSetup(false); ensureAudio(); startMusic(); playSfx("complete"); }, [ensureAudio, mode, operationSetup, playMode, playSfx, resetGame, startMusic]);
   useEffect(() => {
     const terrain = new Image(); terrain.decoding = "async"; terrain.src = SCENARIOS[operationSetup.scenario].terrain; terrainRef.current = terrain;
     urbanNavigation = null;
@@ -1350,6 +1375,12 @@ export default function Home() {
         if (d < Math.max(10, spec.radius * 0.55)) { unit.order.waypoints.shift(); if (!unit.order.waypoints.length && !unit.order.targetId) unit.order = undefined; continue; }
         dx /= d; dy /= d;
         const isAir = spec.armor === "air", isInfantry = spec.armor === "infantry";
+        // En mapas con máscara de navegación, los puentes y calles funcionan como
+        // corredores. La separación normal puede empujar a una unidad fuera del
+        // corredor, hacer que choque con una celda inválida y dejarla recalculando
+        // la misma ruta. En esos sectores se conserva una separación leve, pero la
+        // prioridad es avanzar por el carril y descomprimir el cuello de botella.
+        const constrainedGround = hasGroundNavigation() && !isAir;
         let separateX = 0, separateY = 0;
         for (const other of unitsRef.current) {
           if (other.id === unit.id || other.side !== unit.side) continue;
@@ -1361,8 +1392,17 @@ export default function Home() {
           const gap = distance(unit, building), desired = spec.radius + BUILDING_SPEC[building.type].radius + 18;
           if (gap > 0 && gap < desired && building.id !== unit.order?.targetId) { separateX += (unit.x - building.x) / gap * 1.55; separateY += (unit.y - building.y) / gap * 1.55; }
         }
-        const length = Math.hypot(dx + separateX * 0.92, dy + separateY * 0.92) || 1;
-        const desiredX = (dx + separateX * 0.92) / length, desiredY = (dy + separateY * 0.92) / length;
+        if (constrainedGround) {
+          // No permitir que la repulsión haga retroceder una unidad que ya está
+          // entrando a un puente/calle; el espaciamiento se recupera al salir.
+          const backwards = separateX * dx + separateY * dy;
+          if (backwards < 0) { separateX -= dx * backwards; separateY -= dy * backwards; }
+          const separationSize = Math.hypot(separateX, separateY);
+          if (separationSize > .32) { separateX = separateX / separationSize * .32; separateY = separateY / separationSize * .32; }
+        }
+        const separationWeight = constrainedGround ? .24 : .92;
+        const length = Math.hypot(dx + separateX * separationWeight, dy + separateY * separationWeight) || 1;
+        const desiredX = (dx + separateX * separationWeight) / length, desiredY = (dy + separateY * separationWeight) / length;
         const desiredAngle = Math.atan2(desiredY, desiredX);
         const turnRate = isAir ? 4.8 : isInfantry ? 7.5 : unit.type === "recon" ? 2.9 : unit.type === "apc" ? 2.25 : 1.55;
         const remainingTurn = Math.abs(angleDelta(unit.angle, desiredAngle));
@@ -1384,8 +1424,15 @@ export default function Home() {
         const acceleration = spec.speed * (isAir ? 2.5 : isInfantry ? 4.2 : 0.82), braking = spec.speed * (isAir ? 3 : isInfantry ? 5 : 1.65);
         unit.moveSpeed += clamp(targetSpeed - unit.moveSpeed, -braking * dt, acceleration * dt);
         const travel = unit.moveSpeed * dt;
-        const next = { x: clamp(unit.x + moveX * travel, spec.radius, WORLD.w - spec.radius), y: clamp(unit.y + moveY * travel, spec.radius, WORLD.h - spec.radius) };
+        let next = { x: clamp(unit.x + moveX * travel, spec.radius, WORLD.w - spec.radius), y: clamp(unit.y + moveY * travel, spec.radius, WORLD.h - spec.radius) };
         if (hasGroundNavigation() && !isAir && !urbanWalkable(next)) {
+          // La ruta A* ya verificó el tramo hacia el waypoint. Si el desvío local
+          // por separación intenta salir del carril, avanzar recto por ese tramo
+          // válido en vez de detenerse y replanificar indefinidamente.
+          const routeNext = { x: clamp(unit.x + dx * travel, spec.radius, WORLD.w - spec.radius), y: clamp(unit.y + dy * travel, spec.radius, WORLD.h - spec.radius) };
+          if (urbanWalkable(routeNext)) {
+            next = routeNext;
+          } else {
           // Si una unidad ya quedó dentro de una celda inválida (por una salida de
           // fábrica, una colisión o la carga de la máscara), tiene que poder salir.
           // Frenarla antes de actualizar la posición la dejaba inmóvil para siempre.
@@ -1396,6 +1443,7 @@ export default function Home() {
             continue;
           }
           unit.moveSpeed = Math.min(unit.moveSpeed, spec.speed * 0.42);
+          }
         }
         unit.x = next.x; unit.y = next.y;
         const blockingBuilding = isAir ? undefined : buildingsRef.current.filter(building => building.complete && building.id !== unit.order?.targetId).sort((a, b) => distance(unit, a) - distance(unit, b))[0];
@@ -1742,13 +1790,15 @@ export default function Home() {
   const hasContextPanel = Boolean(productionOptions.length || hud.selectedUnits || hud.selectedBuildingId);
   const totalDebt = Math.ceil(hud.debts.materials + hud.debts.oil + hud.debts.water);
   const marketResources: Array<{ key: keyof Cost; name: string; icon: string }> = [{ key: "materials", name: "Materiales", icon: "◆" }, { key: "oil", name: "Petróleo", icon: "●" }, { key: "water", name: "Agua", icon: "≈" }];
-  const introCue = [...STORY_INTRO_CUES].reverse().find(cue => introSeconds >= cue.from) || STORY_INTRO_CUES[0];
+  const activeIntro = NEXUS_INTROS[introScene];
+  const introCue = [...activeIntro.cues].reverse().find(cue => introSeconds >= cue.from) || activeIntro.cues[0];
 
-  return <div className="game-viewport">{status === "storyIntro" && <div className="story-intro story-intro-full">
-    <div className="intro-soldiers human"><img src="/assets/units/human-rifle.png" alt=""/><img src="/assets/units/human-rifle.png" alt=""/><img src="/assets/units/human-rifle.png" alt=""/></div>
-    <div className="intro-soldiers nexus"><img src="/assets/units/ai-rifle.png" alt=""/><img src="/assets/units/ai-rifle.png" alt=""/><img src="/assets/units/ai-rifle.png" alt=""/></div>
-    <div className="intro-logo"><small>WWIA</small><b>HUMAN KNOWLEDGE<br/>VS MACHINE ORDER</b></div>
+  return <div className="game-viewport">{status === "storyIntro" && <div className="story-intro story-intro-full" style={{ "--intro-art": `url('${activeIntro.art}')` } as React.CSSProperties}>
+    <div className="story-intro-art" aria-hidden="true" />
+    <div className="story-intro-lights" aria-hidden="true"><i /><i /><i /></div><div className="story-intro-scan" aria-hidden="true" />
+    <div className="intro-logo"><small>WWIA</small><b>HUMAN KNOWLEDGE <em>VS</em> MACHINE LEARNING</b><span>{activeIntro.title} · {activeIntro.label}</span></div>
     <div className="intro-subtitles" aria-live="polite"><b key={introCue.from}>{introCue.en}</b><span key={introCue.from + "-es"}>{introCue.es}</span></div>
+    <button className="intro-audio-toggle" onClick={toggleIntroAudio}>{introPaused ? "▶ REANUDAR AUDIO" : "Ⅱ PAUSAR AUDIO"}</button>
     <button className="intro-skip" onClick={closeStoryIntro}>SALTAR INTRO · INICIAR MISIÓN</button>
   </div>}<main className={"game-shell ui-" + uiScale + " " + (status === "briefing" ? "game-briefing" : "") + (status === "won" || status === "lost" ? " game-ended" : "")} style={{ width: stage.width, height: stage.height, transform: `scale(${stage.scale})` }}>
     <div className="noise" />
@@ -1805,7 +1855,7 @@ export default function Home() {
             </div>}</>}
             <div className="briefing-meta"><span><b>{playMode === "story" ? "ESTRATEGIA" : "REGLAS SIMÉTRICAS"}</b> {playMode === "story" ? "MISMO RITMO EN LAS TRES MISIONES" : "MISMO TIEMPO PARA AMBOS"}</span><span><b>12–18 MIN</b> OBJETIVO BETA</span><span><b>1 VS IA</b> ESCARAMUZA</span></div>
             <button className="primary-button" onClick={startGame}>{playMode === "story" ? "INICIAR MISIÓN" : "INICIAR OPERACIÓN"} <span>→</span></button>{playMode === "free" && <button className="skip-button" onClick={startGame}>Saltar briefing</button>}<button className="skip-button" onClick={returnToMenu}>MENÚ</button>
-          </div> : <div className="result-card"><div className="eyebrow">INFORME DE OPERACIÓN</div><h2>{status === "won" ? "NÚCLEO NEUTRALIZADO" : "MANDO INTERRUMPIDO"}</h2><p>{status === "won" ? "La red autónoma perdió coordinación. El frente vuelve a control humano." : "La infraestructura de mando fue destruida. Revisá la expansión económica y la defensa por capas."}</p><div className="score-line"><span>TIEMPO {formatClock(hud.time)}</span><span>FUERZA {hud.humanUnits}</span><span>MÉRITO {hud.commandXp}</span></div>{learningReport && <section className="learning-report"><div><small>LO QUE LA IA APRENDIÓ DE VOS</small><b>{learningReport.pattern}</b></div><p>{learningReport.frontal === null ? "Ataque frontal: sin muestra suficiente" : "Ataque frontal: " + learningReport.frontal + "%"}</p><p>Dependencia de blindados: {learningReport.armor}</p><p>Primer refuerzo: {learningReport.reinforcement}</p><strong>{playMode === "story" ? "PRÓXIMA RESPUESTA: " + learningReport.response.toUpperCase() : "LECTURA NEXUS: " + learningReport.response.toUpperCase()}</strong></section>}{status === "won" && playMode === "story" && storyMission < STORY_MISSIONS.length - 1 ? <button className="primary-button" onClick={advanceStory}>SIGUIENTE MISIÓN <span>→</span></button> : <button className="primary-button" onClick={startGame}>REINICIAR OPERACIÓN <span>↻</span></button>}<button className="skip-button" onClick={returnToMenu}>MENÚ</button></div>}
+          </div> : status === "lost" ? <section className="defeat-screen" aria-label="Derrota"><div className="defeat-art" aria-hidden="true"><div className="defeat-human"><img src="/assets/units/human-rifle.png" alt=""/><img src="/assets/units/human-rifle.png" alt=""/></div><div className="defeat-nexus"><img src="/assets/units/ai-rifle.png" alt=""/><img src="/assets/units/ai-rifle.png" alt=""/><img src="/assets/units/ai-rifle.png" alt=""/></div></div><div className="defeat-copy"><small>TRANSMISIÓN NEXUS // MANDO HUMANO NEUTRALIZADO</small><h2>YOU FAILED</h2><h3>VOS FALLASTE</h3><p>El centro de mando humano fue destruido. Nexus conserva el control del frente.</p><div><button className="primary-button" onClick={startGame}>REINTENTAR MISIÓN <span>↻</span></button><button className="skip-button" onClick={returnToMenu}>VOLVER AL MENÚ PRINCIPAL</button></div></div></section> : <div className="result-card"><div className="eyebrow">INFORME DE OPERACIÓN</div><h2>NÚCLEO NEUTRALIZADO</h2><p>La red autónoma perdió coordinación. El frente vuelve a control humano.</p><div className="score-line"><span>TIEMPO {formatClock(hud.time)}</span><span>FUERZA {hud.humanUnits}</span><span>MÉRITO {hud.commandXp}</span></div>{learningReport && <section className="learning-report"><div><small>LO QUE LA IA APRENDIÓ DE VOS</small><b>{learningReport.pattern}</b></div><p>{learningReport.frontal === null ? "Ataque frontal: sin muestra suficiente" : "Ataque frontal: " + learningReport.frontal + "%"}</p><p>Dependencia de blindados: {learningReport.armor}</p><p>Primer refuerzo: {learningReport.reinforcement}</p><strong>{playMode === "story" ? "PRÓXIMA RESPUESTA: " + learningReport.response.toUpperCase() : "LECTURA NEXUS: " + learningReport.response.toUpperCase()}</strong></section>}{playMode === "story" && storyMission < STORY_MISSIONS.length - 1 ? <button className="primary-button" onClick={advanceStory}>SIGUIENTE MISIÓN <span>→</span></button> : <button className="primary-button" onClick={startGame}>REINICIAR OPERACIÓN <span>↻</span></button>}<button className="skip-button" onClick={returnToMenu}>MENÚ</button></div>}
         </div>}
       </div>
       <aside className="intel-panel">
